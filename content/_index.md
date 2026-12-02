@@ -19,6 +19,8 @@ sections:
         text: Download Résumé
         url: uploads/resume.pdf
     design:
+      spacing:
+        padding: ["0", "0"]
       banner:
         # Upload your cover image to the `assets/media/` folder and reference it here
         filename: Toronto-city.jpg
