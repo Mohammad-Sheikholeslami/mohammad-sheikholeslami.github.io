@@ -222,15 +222,15 @@
 }
 
 .research-direction-card[data-category="wireless"] {
-  --research-category-accent: #047857;
-  --research-category-soft: #ecfdf5;
-  --research-category-border: #a7f3d0;
-}
-
-.research-direction-card[data-category="multimodal"] {
   --research-category-accent: #2563eb;
   --research-category-soft: #eff6ff;
   --research-category-border: #bfdbfe;
+}
+
+.research-direction-card[data-category="multimodal"] {
+  --research-category-accent: #047857;
+  --research-category-soft: #ecfdf5;
+  --research-category-border: #a7f3d0;
 }
 
 .research-direction-card[data-category="applied"] {
@@ -263,6 +263,15 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+}
+
+.research-direction-card__image--contain {
+  object-fit: contain;
+  background: linear-gradient(180deg, #032518, #054624);
+}
+
+.research-direction-card__image--applied {
+  background: linear-gradient(180deg, #533b31, #1a1818);
 }
 
 .research-direction-card__body {
@@ -414,14 +423,14 @@
 
 .publication-row[data-category="Scalable AI over Wireless Networks"],
 .compact-publication[data-category="Scalable AI over Wireless Networks"] {
-  --publication-tag-color: #047857;
-  --publication-tag-bg: #ecfdf5;
+  --publication-tag-color: #2563eb;
+  --publication-tag-bg: #eff6ff;
 }
 
 .publication-row[data-category="Multimodal Foundation Models"],
 .compact-publication[data-category="Multimodal Foundation Models"] {
-  --publication-tag-color: #2563eb;
-  --publication-tag-bg: #eff6ff;
+  --publication-tag-color: #047857;
+  --publication-tag-bg: #ecfdf5;
 }
 
 .publication-row[data-category="Applied AI"],
@@ -437,14 +446,14 @@
 @media (prefers-color-scheme: dark) {
   .publication-row[data-category="Scalable AI over Wireless Networks"],
   .compact-publication[data-category="Scalable AI over Wireless Networks"] {
-    --publication-tag-color: #34d399;
-    --publication-tag-bg: #123b32;
+    --publication-tag-color: #60a5fa;
+    --publication-tag-bg: #1e3a5f;
   }
 
   .publication-row[data-category="Multimodal Foundation Models"],
   .compact-publication[data-category="Multimodal Foundation Models"] {
-    --publication-tag-color: #60a5fa;
-    --publication-tag-bg: #1e3a5f;
+    --publication-tag-color: #34d399;
+    --publication-tag-bg: #123b32;
   }
 
   .publication-row[data-category="Applied AI"],
@@ -659,14 +668,14 @@
   .publication-row__authors,
   .compact-publication p { color: #94a3b8; }
   .research-direction-card[data-category="wireless"] {
-    --research-category-accent: #34d399;
-    --research-category-soft: #123b32;
-    --research-category-border: #285447;
-  }
-  .research-direction-card[data-category="multimodal"] {
     --research-category-accent: #60a5fa;
     --research-category-soft: #1e3a5f;
     --research-category-border: #334155;
+  }
+  .research-direction-card[data-category="multimodal"] {
+    --research-category-accent: #34d399;
+    --research-category-soft: #123b32;
+    --research-category-border: #285447;
   }
   .research-direction-card[data-category="applied"] {
     --research-category-accent: #fb923c;

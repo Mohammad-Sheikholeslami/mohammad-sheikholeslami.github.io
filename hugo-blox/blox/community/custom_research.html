@@ -8,11 +8,20 @@
       <p class="academic-research__intro">My research lies at the intersection of artificial intelligence, communication networks, and optimization, with the goal of developing reliable, scalable, and resource-efficient intelligent systems.</p>
     </header>
 
+    {{ $wirelessImage := resources.Get "media/research-scalable-ai-wireless.png" }}
+    {{ $multimodalImage := resources.Get "media/research-multimodal-foundation-models.png" }}
+    {{ $appliedImage := resources.Get "media/research-applied-ai.png" }}
+    {{ $categoryImages := dict
+      "Scalable AI over Wireless Networks" $wirelessImage
+      "Multimodal Foundation Models" $multimodalImage
+      "Applied AI" $appliedImage
+    }}
+
     <div class="academic-research__grid">
       <article class="research-direction-card" data-category="wireless">
-        <img class="research-direction-card__image" src="/media/research-distributed-ai.svg" width="640" height="400" alt="">
+        <img class="research-direction-card__image" src="{{ $wirelessImage.RelPermalink }}" width="640" height="400" alt="">
         <div class="research-direction-card__body">
-          <p class="research-direction-card__category">01 — Wireless Intelligence</p>
+          <p class="research-direction-card__category">Wireless Intelligence</p>
           <h3 class="research-direction-card__title">Scalable AI over Wireless Networks</h3>
           <p class="research-direction-card__description">Developing scalable, low-latency, and energy-efficient AI systems across IoT networks, 6G infrastructure, edge servers, and data centers.</p>
           <div class="research-direction-card__footer">
@@ -25,9 +34,9 @@
       </article>
 
       <article class="research-direction-card" data-category="multimodal">
-        <img class="research-direction-card__image" src="/media/research-trustworthy-ai.svg" width="640" height="400" alt="">
+        <img class="research-direction-card__image research-direction-card__image--contain" src="{{ $multimodalImage.RelPermalink }}" width="640" height="400" alt="">
         <div class="research-direction-card__body">
-          <p class="research-direction-card__category">02 — Models</p>
+          <p class="research-direction-card__category">Models</p>
           <h3 class="research-direction-card__title">Multimodal Foundation Models</h3>
           <p class="research-direction-card__description">Adapting and integrating foundation models across multimodal data and resource-limited distributed devices.</p>
           <div class="research-direction-card__footer">
@@ -40,9 +49,9 @@
       </article>
 
       <article class="research-direction-card" data-category="applied">
-        <img class="research-direction-card__image" src="/media/research-applied-ai.svg" width="640" height="400" alt="">
+        <img class="research-direction-card__image research-direction-card__image--contain research-direction-card__image--applied" src="{{ $appliedImage.RelPermalink }}" width="640" height="400" alt="">
         <div class="research-direction-card__body">
-          <p class="research-direction-card__category">03 — Applications</p>
+          <p class="research-direction-card__category">Applications</p>
           <h3 class="research-direction-card__title">Applied AI</h3>
           <p class="research-direction-card__description">Creating learning-based systems for decision-making, sensing, recognition, localization, and healthcare applications.</p>
           <div class="research-direction-card__footer">
@@ -70,9 +79,11 @@
       {{ range $papers }}
         {{ if in $selectedNumbers .number }}
           {{ $paper := . }}
-          {{ $figureExtension := .figure_extension | default "svg" }}
           {{ $primaryCategory := index .categories 0 }}
-          {{ $figure := resources.Get (printf "media/publication-%s.%s" (lower .number) $figureExtension) }}
+          {{ $figure := index $categoryImages $primaryCategory }}
+          {{ if .figure_extension }}
+            {{ $figure = resources.Get (printf "media/publication-%s.%s" (lower .number) .figure_extension) }}
+          {{ end }}
           <article class="publication-row" data-category="{{ $primaryCategory }}">
             <div class="publication-row__figure">
               <img src="{{ $figure.RelPermalink }}" width="260" height="170" alt="{{ .figure_alt | default "" }}" loading="lazy">
@@ -123,10 +134,12 @@
             {{ range $published }}
               {{ $categories := delimit .categories "|" }}
               {{ $primaryCategory := index .categories 0 }}
-              {{ $figureExtension := .figure_extension | default "svg" }}
+              {{ $figure := index $categoryImages $primaryCategory }}
+              {{ if .figure_extension }}
+                {{ $figure = resources.Get (printf "media/publication-%s.%s" (lower .number) .figure_extension) }}
+              {{ end }}
               <article class="compact-publication" data-category="{{ $primaryCategory }}" data-categories="{{ $categories }}">
                 <div class="compact-publication__figure">
-                  {{ $figure := resources.Get (printf "media/publication-%s.%s" (lower .number) $figureExtension) }}
                   <img src="{{ $figure.RelPermalink }}" width="260" height="170" alt="{{ .figure_alt | default "" }}" loading="lazy">
                   {{ with .figure_credit }}<p class="publication-figure__credit">{{ . }}</p>{{ end }}
                 </div>
@@ -153,10 +166,12 @@
             {{ range $other }}
               {{ $categories := delimit .categories "|" }}
               {{ $primaryCategory := index .categories 0 }}
-              {{ $figureExtension := .figure_extension | default "svg" }}
+              {{ $figure := index $categoryImages $primaryCategory }}
+              {{ if .figure_extension }}
+                {{ $figure = resources.Get (printf "media/publication-%s.%s" (lower .number) .figure_extension) }}
+              {{ end }}
               <article class="compact-publication" data-category="{{ $primaryCategory }}" data-categories="{{ $categories }}">
                 <div class="compact-publication__figure">
-                  {{ $figure := resources.Get (printf "media/publication-%s.%s" (lower .number) $figureExtension) }}
                   <img src="{{ $figure.RelPermalink }}" width="260" height="170" alt="{{ .figure_alt | default "" }}" loading="lazy">
                   {{ with .figure_credit }}<p class="publication-figure__credit">{{ . }}</p>{{ end }}
                 </div>
