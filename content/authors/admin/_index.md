@@ -39,29 +39,46 @@ profiles:
   # - icon: brands/instagram
    # url: https://www.instagram.com/
 
-education:
-  - area: PhD Electrical and Computer Engineering
+education_records:
+  - featured: true
+    degree: Ph.D. in Electrical and Computer Engineering
     institution: University of Toronto
+    location: Toronto, Ontario, Canada
     date_start: 2022-09-01
     date_end: 2025-10-01
-    summary: 
-      Thesis on Multi-Modal Federated Learning over Cell-Free Networks. Supervised by [Prof Konstantinos N. Plataniotis](https://www.ece.utoronto.ca/people/plataniotis-k-n/). Published 5 papers including 3 journals and 2 conference papers.
-    button:
-      text: 'Read Thesis'
-      url: 'https://example.com'
-  - area: M.Sc. Communications Engineering
+    logo: media/icons/custom/uoft.svg
+    summary: Research on multimodal federated learning for resource-limited wireless networks, including cell-free massive MIMO systems.
+    research_areas:
+      - Multimodal Federated Learning
+      - Cell-Free Massive MIMO
+      - Resource-Efficient AI
+    links:
+      - label: "Supervisor: Prof. Konstantinos N. Plataniotis"
+        url: https://www.ece.utoronto.ca/people/plataniotis-k-n/
+      - label: Hierarchical multimodal federated learning
+        url: https://doi.org/10.1109/ojcoms.2025.3614440
+      - label: Multimodal activity-recognition study
+        url: https://doi.org/10.1109/access.2025.3548001
+  - degree: M.Sc. in Communications Engineering
     institution: University of Tehran
+    location: Tehran, Iran
     date_start: 2017-09-01
     date_end: 2020-09-01
-    summary: |
-      Thesis on Data Centre Energy Cost Minimization in Smart Grids
-
-  - area: BSc Electrical Power Engineering
+    logo: media/education/university-of-tehran.svg
+    summary: Studied data-center energy-cost minimization through smart-grid demand-response programs.
+    research_areas:
+      - Smart Grids
+      - Data-Center Energy Optimization
+      - Demand Response
+    links:
+      - label: "Related publication: cloud data centers and demand response"
+        url: https://doi.org/10.1049/stg2.12082
+  - degree: B.Sc. in Electrical Power Engineering
     institution: Bu-Ali Sina University
+    location: Hamedan, Iran
     date_start: 2013-09-01
     date_end: 2017-08-30
-    #summary: |
-    #  GPA: 3.4/4.0
+    logo_url: https://basu.ac.ir/documents/20123/0/nav-logo.svg/672df7c7-6af2-9798-975a-41b1435e9280?t=1705146235692
 work:
   - position: Teaching Assistant
     company_name: University of Toronto

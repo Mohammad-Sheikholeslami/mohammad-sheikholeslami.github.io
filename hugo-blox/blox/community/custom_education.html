@@ -1,0 +1,52 @@
+{{ $author := site.GetPage (printf "/authors/%s" (.content.username | default "admin")) }}
+{{ $education := $author.Params.education_records }}
+
+<section class="academic-education" id="education">
+  <div class="academic-education__container">
+    <header class="academic-education__header">
+      <p class="academic-education__eyebrow">Academic Background</p>
+      <h2 class="academic-education__title">{{ .content.title | default "Education" }}</h2>
+    </header>
+
+    <ol class="education-timeline">
+      {{ range $education }}
+        {{ $entry := . }}
+        {{ $logoSrc := $entry.logo_url }}
+        {{ if not $logoSrc }}
+          {{ with resources.Get $entry.logo }}
+            {{ $logoSrc = .RelPermalink }}
+          {{ else }}
+            {{ errorf "Education logo asset not found: %s" $entry.logo }}
+          {{ end }}
+        {{ end }}
+        <li class="education-entry{{ if $entry.featured }} education-entry--featured{{ end }}">
+          <div class="education-entry__logo">
+            <img src="{{ $logoSrc }}" width="72" height="72" alt="{{ $entry.institution }} logo" loading="lazy" decoding="async">
+          </div>
+          <div class="education-entry__content">
+            <div class="education-entry__heading">
+              <div>
+                <h3 class="education-entry__institution">{{ $entry.institution }}</h3>
+                <p class="education-entry__degree">{{ $entry.degree }} <span aria-hidden="true">·</span> {{ $entry.location }}</p>
+              </div>
+              <time class="education-entry__dates">{{ dateFormat "2006" $entry.date_start }}&ndash;{{ dateFormat "2006" $entry.date_end }}</time>
+            </div>
+            {{ with $entry.summary }}<p class="education-entry__summary">{{ . }}</p>{{ end }}
+            {{ with $entry.research_areas }}
+              <ul class="education-entry__areas" aria-label="Research areas">
+                {{ range . }}<li>{{ . }}</li>{{ end }}
+              </ul>
+            {{ end }}
+            {{ with $entry.links }}
+              <ul class="education-entry__links" aria-label="Related links">
+                {{ range . }}
+                  <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}</a></li>
+                {{ end }}
+              </ul>
+            {{ end }}
+          </div>
+        </li>
+      {{ end }}
+    </ol>
+  </div>
+</section>

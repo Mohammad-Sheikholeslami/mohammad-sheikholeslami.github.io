@@ -31,15 +31,17 @@ sections:
     content:
       title: Research Interests
       username: admin
+  - block: custom_education
+    content:
+      title: Education
+      username: admin
   - block: experience
-    title: Research
+    title: Experience
     content:
       username: admin
     design:
       # Hugo date format
       date_format: 'January 2006'
-      # Education or Experience section first?
-      is_education_first: true
   - block: skills
     content:
       title: Skills & Hobbies
