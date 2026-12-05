@@ -52,6 +52,7 @@ markup:
   goldmark:
     renderHooks:
       link:
+        _merge: none
         useEmbedded: fallback
 security:
   _merge: deep
