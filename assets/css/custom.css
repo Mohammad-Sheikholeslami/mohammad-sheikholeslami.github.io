@@ -152,3 +152,545 @@
   }
 }
 
+:root {
+  --academic-heading: #0f172a;
+  --academic-body: #475569;
+  --academic-secondary: #64748b;
+  --academic-accent: #2563eb;
+  --academic-research-bg: #f8fafc;
+  --academic-border: #e2e8f0;
+  --academic-tag-bg: #eff6ff;
+}
+
+.academic-research,
+.academic-publications {
+  width: 100%;
+  color: var(--academic-body);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.academic-research { background: var(--academic-research-bg); }
+.academic-publications { background: #fff; }
+
+.academic-research__container,
+.academic-publications__container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px 32px;
+  box-sizing: border-box;
+}
+
+.academic-research__header {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.academic-research__eyebrow,
+.academic-publications__eyebrow {
+  margin: 0 0 16px;
+  color: var(--academic-accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.academic-research__headline {
+  margin: 0;
+  color: var(--academic-heading);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.academic-research__intro {
+  margin: 20px 0 0;
+  color: var(--academic-body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.academic-research__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.research-direction-card[data-category="wireless"] {
+  --research-category-accent: #2563eb;
+  --research-category-soft: #eff6ff;
+  --research-category-border: #bfdbfe;
+}
+
+.research-direction-card[data-category="multimodal"] {
+  --research-category-accent: #047857;
+  --research-category-soft: #ecfdf5;
+  --research-category-border: #a7f3d0;
+}
+
+.research-direction-card[data-category="applied"] {
+  --research-category-accent: #c2410c;
+  --research-category-soft: #fff7ed;
+  --research-category-border: #fed7aa;
+}
+
+.research-direction-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--academic-border);
+  border-top: 4px solid var(--research-category-accent, var(--academic-accent));
+  border-radius: 12px;
+  background: #fff;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.research-direction-card:hover {
+  transform: translateY(-3px);
+  border-color: #cbd5e1;
+  border-top-color: var(--research-category-accent, var(--academic-accent));
+  box-shadow: 0 10px 28px rgb(15 23 42 / 8%);
+}
+
+.research-direction-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.research-direction-card__image--contain {
+  object-fit: contain;
+  background: linear-gradient(180deg, #032518, #054624);
+}
+
+.research-direction-card__image--applied {
+  background: linear-gradient(180deg, #533b31, #1a1818);
+}
+
+.research-direction-card__body {
+  display: flex;
+  min-height: 310px;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.research-direction-card__category {
+  margin: 0 0 10px;
+  color: var(--research-category-accent, var(--academic-accent));
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.research-direction-card__title {
+  margin: 0 0 12px;
+  color: var(--academic-heading);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.research-direction-card__description {
+  margin: 0;
+  color: var(--academic-body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.research-direction-card__footer { margin-top: auto; }
+.research-direction-card__divider {
+  height: 1px;
+  margin: 22px 0 16px;
+  background: var(--research-category-border, var(--academic-border));
+}
+
+.research-tags {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.research-tags li {
+  border-radius: 4px;
+  background: var(--research-category-soft, var(--academic-tag-bg));
+  color: var(--research-category-accent, #334155);
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 4px 8px;
+}
+
+.academic-publications__header {
+  max-width: 760px;
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.academic-publications__header h2 {
+  margin: 0;
+  color: var(--academic-heading);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.academic-publications__header > p:last-child {
+  margin: 12px 0 0;
+  color: var(--academic-body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.featured-publications {
+  border-top: 1px solid var(--academic-border);
+}
+
+.publication-row {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--academic-border);
+}
+
+.publication-row__figure {
+  width: 260px;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+
+.publication-row__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 260 / 170;
+  object-fit: contain;
+}
+
+.publication-figure__credit {
+  margin: 4px 6px 6px;
+  color: var(--academic-secondary);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.publication-row__venue {
+  margin: 8px 0 0;
+  color: var(--academic-accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.publication-row__classification {
+  margin-top: 8px;
+}
+
+.publication-topic-tags {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.publication-topic-tags li {
+  border-radius: 999px;
+  background: var(--publication-tag-bg, #f1f5f9);
+  color: var(--publication-tag-color, #334155);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 5px 8px;
+}
+
+.publication-row[data-category="Scalable AI over Wireless Networks"],
+.compact-publication[data-category="Scalable AI over Wireless Networks"] {
+  --publication-tag-color: #2563eb;
+  --publication-tag-bg: #eff6ff;
+}
+
+.publication-row[data-category="Multimodal Foundation Models"],
+.compact-publication[data-category="Multimodal Foundation Models"] {
+  --publication-tag-color: #047857;
+  --publication-tag-bg: #ecfdf5;
+}
+
+.publication-row[data-category="Applied AI"],
+.compact-publication[data-category="Applied AI"] {
+  --publication-tag-color: #c2410c;
+  --publication-tag-bg: #fff7ed;
+}
+
+.compact-publication__classification {
+  margin-top: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .publication-row[data-category="Scalable AI over Wireless Networks"],
+  .compact-publication[data-category="Scalable AI over Wireless Networks"] {
+    --publication-tag-color: #60a5fa;
+    --publication-tag-bg: #1e3a5f;
+  }
+
+  .publication-row[data-category="Multimodal Foundation Models"],
+  .compact-publication[data-category="Multimodal Foundation Models"] {
+    --publication-tag-color: #34d399;
+    --publication-tag-bg: #123b32;
+  }
+
+  .publication-row[data-category="Applied AI"],
+  .compact-publication[data-category="Applied AI"] {
+    --publication-tag-color: #fb923c;
+    --publication-tag-bg: #4a2d1f;
+  }
+}
+
+.publication-row h3 {
+  margin: 0 0 8px;
+  color: var(--academic-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.publication-row h3 a,
+.compact-publication h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.publication-row h3 a:hover,
+.compact-publication h4 a:hover { color: var(--academic-accent); }
+
+.publication-row__authors,
+.publication-row__summary {
+  margin: 0;
+  color: var(--academic-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.publication-row__summary {
+  margin-top: 8px;
+  color: var(--academic-body);
+  line-height: 1.55;
+}
+
+.publication-row__links { margin-top: 12px; }
+.publication-row__links a {
+  color: var(--academic-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #bfdbfe;
+}
+
+.publication-list-toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.publication-list-toggle__button {
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--academic-heading);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.publication-list-toggle__button:hover { border-color: var(--academic-accent); color: var(--academic-accent); }
+.complete-publication-list { margin-top: 48px; }
+
+.publication-filters {
+  display: flex;
+  margin-bottom: 32px;
+  gap: 24px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--academic-border);
+}
+
+.publication-filters button {
+  flex: none;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--academic-secondary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.publication-filters button.is-active {
+  border-bottom-color: var(--academic-accent);
+  color: var(--academic-accent);
+  font-weight: 600;
+}
+
+.publication-list__group-title {
+  margin: 28px 0 12px;
+  color: var(--academic-heading);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.compact-publication {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--academic-border);
+}
+
+.compact-publication__figure {
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f1f5f9;
+}
+
+.compact-publication__figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 260 / 170;
+  object-fit: contain;
+}
+
+.compact-publication__meta {
+  margin-bottom: 6px;
+  color: var(--academic-accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.compact-publication__number {
+  color: var(--academic-accent);
+  white-space: nowrap;
+}
+
+.compact-publication h4 {
+  margin: 0 0 6px;
+  color: var(--academic-heading);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.compact-publication__summary,
+.compact-publication__authors {
+  margin: 0 0 6px;
+  color: var(--academic-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.compact-publication__venue {
+  margin: 0;
+  color: var(--academic-accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .academic-research__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .academic-research__headline { font-size: 44px; }
+  .publication-row { grid-template-columns: 200px minmax(0, 1fr); }
+  .publication-row__figure { width: 200px; }
+}
+
+@media (max-width: 767px) {
+  .academic-research__container,
+  .academic-publications__container {
+    padding: 48px 20px;
+  }
+  .academic-research__headline { font-size: 36px; }
+  .academic-publications__header h2 { font-size: 28px; }
+  .academic-research__header { margin-bottom: 36px; }
+  .academic-research__grid { grid-template-columns: 1fr; }
+  .research-direction-card__body { min-height: 0; }
+  .research-direction-card__footer { margin-top: 0; }
+  .publication-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .publication-row__figure {
+    width: 100%;
+  }
+  .compact-publication { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; }
+  .publication-filters { gap: 18px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .academic-publications { background: #0f172a; }
+  .academic-research { background: #111827; }
+  .academic-research__headline,
+  .academic-publications__header h2,
+  .publication-row h3,
+  .compact-publication h4,
+  .publication-list__group-title { color: #f8fafc; }
+  .academic-research__intro,
+  .academic-publications__header > p:last-child,
+  .research-direction-card__description,
+  .publication-row__summary { color: #cbd5e1; }
+  .research-direction-card {
+    border-color: #334155;
+    border-top-color: var(--research-category-accent);
+    background: #1e293b;
+  }
+  .publication-list-toggle__button { background: #1e293b; border-color: #334155; }
+  .publication-row__figure,
+  .compact-publication__figure { background: #1e293b; }
+  .publication-row__authors,
+  .compact-publication p { color: #94a3b8; }
+  .research-direction-card[data-category="wireless"] {
+    --research-category-accent: #60a5fa;
+    --research-category-soft: #1e3a5f;
+    --research-category-border: #334155;
+  }
+  .research-direction-card[data-category="multimodal"] {
+    --research-category-accent: #34d399;
+    --research-category-soft: #123b32;
+    --research-category-border: #285447;
+  }
+  .research-direction-card[data-category="applied"] {
+    --research-category-accent: #fb923c;
+    --research-category-soft: #4a2d1f;
+    --research-category-border: #6f432c;
+  }
+  .compact-publication__summary,
+  .compact-publication__authors { color: #94a3b8; }
+  .compact-publication__number,
+  .compact-publication__venue { color: #93c5fd; }
+  .publication-list-toggle__button { color: #f8fafc; }
+  .featured-publications,
+  .publication-row,
+  .compact-publication,
+  .publication-filters { border-color: #334155; }
+  .research-direction-card__divider { background: #334155; }
+}
+

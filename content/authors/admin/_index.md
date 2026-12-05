@@ -154,44 +154,80 @@ papers:
     title: "Hierarchical Multimodal Federated Learning Over Cell-Free Massive MIMO Systems"
     url: "https://doi.org/10.1109/ojcoms.2025.3614440"
     publication_details: "IEEE Open Journal of the Communications Society, 2025"
+    figure_extension: "png"
+    figure_alt: "Figure 3: Hierarchical federated learning across users, edge control units, and a cloud data center, with device-modality selection and personalized fusion."
+    figure_credit: "Fig. 3, Sheikholeslami et al., IEEE Open Journal of the Communications Society (2025)."
     authors: "S. Mohammad Sheikholeslami, P. C. Ng, K. N. Plataniotis"
     summary: "This paper designs and optimizes hierarchical multimodal federated learning for large-scale networks with learning-latency and long-term budget objectives."
     category: "ML over IoT Networks"
+    categories: ["Scalable AI over Wireless Networks"]
+    tags: ["Cell-Free Massive MIMO", "Hierarchical Multimodal FL", "Resource Allocation"]
+    status: "published"
   - number: "P13"
     title: "Multi-Modal Federated Learning Over Cell-Free Massive MIMO Systems for Activity Recognition"
     url: "https://doi.org/10.1109/access.2025.3548001"
     publication_details: "IEEE Access, 2025"
+    figure_extension: "png"
+    figure_alt: "Figure 1: Multimodal federated learning over cell-free massive MIMO, with user devices, access points, and a central control unit."
+    figure_credit: "Fig. 1, Sheikholeslami et al., IEEE Access (2025), CC BY 4.0."
     authors: "S. Mohammad Sheikholeslami, P. C. Ng, J. Abouei, K. N. Plataniotis"
     summary: "This paper fuses multimodal data in a distributed, resource-constrained setting while optimizing learning latency."
     category: "ML over IoT Networks"
+    categories: ["Scalable AI over Wireless Networks", "Applied AI"]
+    tags: ["Multimodal FL", "Activity Recognition", "Late Fusion"]
+    status: "published"
   - number: "P12"
     title: "Communication-Efficient Federated Learning for Hybrid VLC/RF Indoor Systems"
     url: "https://doi.org/10.1109/access.2022.3216710"
     publication_details: "IEEE Access, 2022"
+    figure_extension: "png"
+    figure_alt: "Figure 1: Smart hybrid VLC/RF indoor environment with ceiling VLC transmitters, a radio-frequency access point, and smart devices."
+    figure_credit: "Fig. 1, Sheikholeslami et al., IEEE Access (2022)."
     authors: "S. Mohammad Sheikholeslami, A. Rasti-Meymandi, S. J. Seyed-Mohammadi, J. Abouei, K. N. Plataniotis"
     summary: "This paper develops a joint device-selection and resource-allocation framework for non-IID federated learning data."
     category: "ML over IoT Networks"
+    categories: ["Scalable AI over Wireless Networks"]
+    tags: ["Hybrid VLC/RF", "Device Selection", "Resource Allocation"]
+    status: "published"
   - number: "P11"
     title: "Privacy-Preserving Federated Action Recognition via Differentially Private Selective Tuning and Efficient Communication"
     url: "https://doi.org/10.1109/icip61757.2026.11630399"
     publication_details: "IEEE ICIP, 2026"
+    figure_extension: "png"
+    figure_alt: "Figure 1: Federated video-learning clients and server, illustrating gradient attacks and communication overhead."
+    figure_credit: "Fig. 1, Zakariyya et al., University of Glasgow accepted manuscript, CC BY 4.0."
     authors: "I. Zakariyya, P. C. Ng, K. B. Sivangi, S. Mohammad Sheikholeslami, K. N. Plataniotis, F. Deligianni"
     summary: "This paper develops a communication-efficient federated learning framework for video data using foundation models."
     category: "Multimodal Foundation Models"
+    categories: ["Applied AI"]
+    tags: ["Video Action Recognition", "Differential Privacy", "Selective Tuning"]
+    status: "published"
   - number: "P10"
     title: "Leveraging Foundation Models for Efficient Federated Learning in Resource-restricted Edge Networks"
     url: "https://arxiv.org/abs/2409.09273"
     publication_details: "arXiv, 2024"
+    figure_extension: "png"
+    figure_alt: "Figure 1: FedD2P workflow for aggregating client knowledge, generating prompts, and distilling a frozen vision-language foundation model."
+    figure_credit: "Fig. 1, Atapour et al., arXiv:2409.09273, CC BY 4.0."
     authors: "S. K. Atapour, S. J. Seyedmohammadi, S. Mohammad Sheikholeslami, J. Abouei, K. N. Plataniotis, A. Mohammadi"
     summary: "This paper uses knowledge distillation to integrate foundation models into federated learning for resource-limited devices."
     category: "Multimodal Foundation Models"
+    categories: ["Multimodal Foundation Models"]
+    tags: ["Foundation Models", "Federated Learning", "Knowledge Distillation", "Edge Networks"]
+    status: "preprint"
   - number: "P9"
     title: "Towards Collaborative Multimodal Federated Learning for Human Activity Recognition in Smart Workplace Environments"
     url: "https://doi.org/10.1109/icasspw62465.2024.10627018"
     publication_details: "IEEE ICASSP Workshops, 2024"
+    figure_extension: "png"
+    figure_alt: "Figure 1: CoMFL coordinates local collaborative training and global federated learning, with a network to reconstruct missing modalities."
+    figure_credit: "Fig. 1, Sheikholeslami et al., IEEE ICASSP Workshops (2024)."
     authors: "S. Mohammad Sheikholeslami, P. C. Ng, H. Liu, Y. Yu, K. N. Plataniotis"
     summary: "This paper enables privacy-preserving multimodal data fusion for human activity recognition."
     category: "Multimodal Foundation Models"
+    categories: ["Multimodal Foundation Models"]
+    tags: ["Multimodal Federated Learning", "Human Activity Recognition", "Privacy-Preserving Fusion"]
+    status: "published"
   - number: "P8"
     title: "Multi-Model Federated Learning Optimization Based on Multi-Agent Reinforcement Learning"
     url: "https://doi.org/10.1109/camsap58249.2023.10403421"
@@ -199,13 +235,22 @@ papers:
     authors: "S. K. Atapour, S. J. Seyedmohammadi, S. Mohammad Sheikholeslami, J. Abouei, A. Mohammadi, K. N. Plataniotis"
     summary: "This paper studies multi-agent reinforcement learning for multi-model federated learning optimization."
     category: "Multimodal Foundation Models"
+    categories: ["Multimodal Foundation Models"]
+    tags: ["Multi-Model Federated Learning", "Multi-Agent Reinforcement Learning", "Optimization"]
+    status: "published"
   - number: "P7"
     title: "Large-Scale Federated Learning for Hybrid Cell-Free Massive MIMO and Visible Light Communication Systems"
     url: "https://doi.org/10.1109/pimrc62392.2025.11275256"
     publication_details: "IEEE PIMRC, 2025"
+    figure_extension: "png"
+    figure_alt: "Figure 1: Federated learning across outdoor cell-free massive MIMO and indoor VLC environments, coordinated by a central control unit."
+    figure_credit: "Fig. 1, Sheikholeslami et al., IEEE PIMRC (2025)."
     authors: "S. Mohammad Sheikholeslami, P. C. Ng, K. N. Plataniotis"
     summary: "This paper optimizes federated learning over large-scale networks with both indoor and outdoor users."
     category: "AI Infrastructure"
+    categories: ["Scalable AI over Wireless Networks"]
+    tags: ["Federated Learning", "Cell-Free Massive MIMO", "Visible Light Communication"]
+    status: "published"
   - number: "P6"
     title: "Intelligent Privacy-Preserving Demand Response for Green Data Centers"
     url: "https://doi.org/10.1016/j.epsr.2023.109394"
@@ -213,6 +258,9 @@ papers:
     authors: "A. Alinezhadi, S. Mohammad Sheikholeslami, S. K. Atapour, J. Abouei, K. N. Plataniotis"
     summary: "This paper trains a reinforcement-learning decision-maker to minimize data-center costs without sharing confidential data."
     category: "AI Infrastructure"
+    categories: ["Scalable AI over Wireless Networks", "Applied AI"]
+    tags: ["Privacy-Preserving Reinforcement Learning", "Demand Response", "Green Data Centers"]
+    status: "published"
   - number: "P5"
     title: "Cloud Data Center Participation in Smart Demand Response Programs for Energy Cost Minimisation"
     url: "https://doi.org/10.1049/stg2.12082"
@@ -220,16 +268,25 @@ papers:
     authors: "S. Mohammad Sheikholeslami, A. M. Rabiei, M. Mohammad-Taheri, J. Abouei"
     summary: "This paper reduces the energy costs of geo-distributed cloud data centers by scheduling workloads across time and regions."
     category: "AI Infrastructure"
+    categories: ["Scalable AI over Wireless Networks"]
+    tags: ["Cloud Data Centers", "Workload Scheduling", "Demand Response"]
+    status: "published"
   - number: "P4"
     title: "Robust Hedging with GAN Distributional Reinforcement Learning"
     publication_details: "To be submitted, 2026"
     summary: "This paper trains GAN-based reinforcement learning for decision-making in highly volatile environments."
     category: "Applied AI"
+    categories: ["Applied AI"]
+    tags: ["Generative Adversarial Networks", "Distributional Reinforcement Learning", "Robust Hedging"]
+    status: "manuscript"
   - number: "P3"
     title: "ISAC-based Trustworthy Federated Learning for Internet of Medical Things"
     publication_details: "To be submitted, 2026"
     summary: "This paper proposes trustworthy federated learning for the Internet of Medical Things using integrated sensing and communication."
     category: "Applied AI"
+    categories: ["Applied AI", "Scalable AI over Wireless Networks"]
+    tags: ["Trustworthy Federated Learning", "ISAC", "Internet of Medical Things"]
+    status: "manuscript"
   - number: "P2"
     title: "MoFLeuR: Motion-based Federated Learning Gesture Recognition"
     url: "https://ieeexplore.ieee.org/abstract/document/10555602"
@@ -237,6 +294,9 @@ papers:
     authors: "J. Abouei, S. J. Seyedmohammadi, S. Mohammad Sheikholeslami, A. Mohammadi, K. N. Plataniotis"
     summary: "This paper develops a novel selection scheme to mitigate statistical heterogeneity in gesture recognition."
     category: "Applied AI"
+    categories: ["Applied AI", "Multimodal Foundation Models"]
+    tags: ["Gesture Recognition", "Federated Learning", "Statistical Heterogeneity"]
+    status: "published"
   - number: "P1"
     title: "Sub-Decimeter VLC 3D Indoor Localization With Handover Probability Analysis"
     url: "https://doi.org/10.1109/access.2021.3108173"
@@ -244,6 +304,9 @@ papers:
     authors: "S. Mohammad Sheikholeslami, F. Fazel, J. Abouei, K. N. Plataniotis"
     summary: "This paper combines signal processing and deep learning to achieve sub-decimeter localization error from sensor data."
     category: "Applied AI"
+    categories: ["Applied AI", "Scalable AI over Wireless Networks"]
+    tags: ["VLC Localization", "Handover Probability", "Signal Processing"]
+    status: "published"
 
 ---
 

@@ -1,105 +1,224 @@
-<section class="section" id="research">
-  <div class="container max-w-4xl mx-auto">
-    <!-- Heading -->
-    <div class="text-center mb-10">
-      <h2 class="text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
-        {{ .content.title | default "Research Interests" }}
-      </h2>
-      <div class="h-1 w-24 bg-primary mx-auto mt-4"></div>
+{{ $author := site.GetPage (printf "/authors/%s" (.content.username | default "admin")) }}
+{{ $papers := $author.Params.papers }}
+
+<section class="academic-research" id="research">
+  <div class="academic-research__container">
+    <header class="academic-research__header">
+      <h2 class="academic-research__headline">Research</h2>
+      <p class="academic-research__intro">My research lies at the intersection of artificial intelligence, communication networks, and optimization, with the goal of developing reliable, scalable, and resource-efficient intelligent systems.</p>
+    </header>
+
+    {{ $wirelessImage := resources.Get "media/research-scalable-ai-wireless.png" }}
+    {{ $multimodalImage := resources.Get "media/research-multimodal-foundation-models.png" }}
+    {{ $appliedImage := resources.Get "media/research-applied-ai.png" }}
+    {{ $categoryImages := dict
+      "Scalable AI over Wireless Networks" $wirelessImage
+      "Multimodal Foundation Models" $multimodalImage
+      "Applied AI" $appliedImage
+    }}
+
+    <div class="academic-research__grid">
+      <article class="research-direction-card" data-category="wireless">
+        <img class="research-direction-card__image" src="{{ $wirelessImage.RelPermalink }}" width="640" height="400" alt="">
+        <div class="research-direction-card__body">
+          <p class="research-direction-card__category">Wireless Intelligence</p>
+          <h3 class="research-direction-card__title">Scalable AI over Wireless Networks</h3>
+          <p class="research-direction-card__description">Developing scalable, low-latency, and energy-efficient AI systems across IoT networks, 6G infrastructure, edge servers, and data centers.</p>
+          <div class="research-direction-card__footer">
+            <div class="research-direction-card__divider"></div>
+            <ul class="research-tags" aria-label="Research keywords">
+              <li>Federated Learning</li><li>Cell-Free Massive MIMO</li><li>6G</li><li>Edge–Cloud Computing</li><li>Resource Optimization</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="research-direction-card" data-category="multimodal">
+        <img class="research-direction-card__image research-direction-card__image--contain" src="{{ $multimodalImage.RelPermalink }}" width="640" height="400" alt="">
+        <div class="research-direction-card__body">
+          <p class="research-direction-card__category">Models</p>
+          <h3 class="research-direction-card__title">Multimodal Foundation Models</h3>
+          <p class="research-direction-card__description">Adapting and integrating foundation models across multimodal data and resource-limited distributed devices.</p>
+          <div class="research-direction-card__footer">
+            <div class="research-direction-card__divider"></div>
+            <ul class="research-tags" aria-label="Research keywords">
+              <li>Multimodal AI</li><li>Foundation Models</li><li>Knowledge Distillation</li><li>Selective Tuning</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="research-direction-card" data-category="applied">
+        <img class="research-direction-card__image research-direction-card__image--contain research-direction-card__image--applied" src="{{ $appliedImage.RelPermalink }}" width="640" height="400" alt="">
+        <div class="research-direction-card__body">
+          <p class="research-direction-card__category">Applications</p>
+          <h3 class="research-direction-card__title">Applied AI</h3>
+          <p class="research-direction-card__description">Creating learning-based systems for decision-making, sensing, recognition, localization, and healthcare applications.</p>
+          <div class="research-direction-card__footer">
+            <div class="research-direction-card__divider"></div>
+            <ul class="research-tags" aria-label="Research keywords">
+              <li>Reinforcement Learning</li><li>Activity Recognition</li><li>ISAC</li><li>Localization</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="academic-publications" id="publications">
+  <div class="academic-publications__container">
+    <header class="academic-publications__header">
+      <p class="academic-publications__eyebrow">Research Contributions</p>
+      <h2>Selected Publications</h2>
+      <p>Selected work in distributed intelligence, trustworthy AI, and next-generation communication systems.</p>
+    </header>
+
+    {{ $selectedNumbers := slice "P14" "P13" "P12" "P11" }}
+    <div class="featured-publications">
+      {{ range $papers }}
+        {{ if in $selectedNumbers .number }}
+          {{ $paper := . }}
+          {{ $primaryCategory := index .categories 0 }}
+          {{ $figure := index $categoryImages $primaryCategory }}
+          {{ if .figure_extension }}
+            {{ $figure = resources.Get (printf "media/publication-%s.%s" (lower .number) .figure_extension) }}
+          {{ end }}
+          <article class="publication-row" data-category="{{ $primaryCategory }}">
+            <div class="publication-row__figure">
+              <img src="{{ $figure.RelPermalink }}" width="260" height="170" alt="{{ .figure_alt | default "" }}" loading="lazy">
+              {{ with .figure_credit }}<p class="publication-figure__credit">{{ . }}</p>{{ end }}
+            </div>
+            <div class="publication-row__details">
+              {{ if .url }}<h3><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></h3>{{ else }}<h3>{{ .title }}</h3>{{ end }}
+              {{ with .summary }}<p class="publication-row__summary">{{ . }}</p>{{ end }}
+              {{ with .authors }}
+                {{ $authors := replaceRE "S\\. Mohammad Sheikholeslami" "<strong>S. Mohammad Sheikholeslami</strong>" . }}
+                <p class="publication-row__authors">{{ $authors | safeHTML }}</p>
+              {{ end }}
+              <p class="publication-row__venue">{{ .publication_details }}</p>
+              {{ with $paper.tags }}
+                <div class="publication-row__classification">
+                  <ul class="publication-topic-tags" aria-label="Publication topics">
+                    {{ range . }}<li>{{ . }}</li>{{ end }}
+                  </ul>
+                </div>
+              {{ end }}
+            </div>
+          </article>
+        {{ end }}
+      {{ end }}
     </div>
 
-    {{/* Load author */}}
-    {{ $author := site.GetPage (printf "authors/%s" (.content.username | default "admin")) }}
-    {{ if $author }}
-
-      {{ $interests := $author.Params.interests }}
-      {{ $desc := $author.Params.interest_descriptions }}
-      {{ $papers := $author.Params.papers }}
-
-      {{ if $interests }}
-        <!-- 1) OVERVIEW: Interests + short descriptions -->
-        <div class="mb-12">
-          <h3 class="text-2xl font-semibold mb-6 text-neutral-900 dark:text-white text-center">
-            Research Areas
-          </h3>
-          <div class="grid gap-6 sm:grid-cols-2">
-            {{ range $i, $name := $interests }}
-              <div class="rounded-xl border border-neutral-200 dark:border-neutral-800 p-5 hover:shadow-md transition-shadow">
-                <div class="flex items-start gap-3">
-                  <div class="mt-1 w-3 h-3 rounded-full bg-primary flex-shrink-0"></div>
-                  <div>
-                    <h4 class="text-lg font-semibold text-neutral-900 dark:text-white">
-                      {{ $name }}
-                    </h4>
-                    {{ with index $desc $name }}
-                      <p class="mt-1 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                        {{ . }}
-                      </p>
-                    {{ end }}
-                  </div>
-                </div>
-              </div>
-            {{ end }}
-          </div>
+    {{ if $papers }}
+      <div class="publication-list-toggle">
+        <button class="publication-list-toggle__button" type="button" aria-expanded="false" aria-controls="complete-publication-list">
+          View all publications <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="complete-publication-list" id="complete-publication-list" hidden>
+        <div class="publication-filters" role="toolbar" aria-label="Filter publications">
+          <button type="button" class="is-active" data-filter="all">All</button>
+          <button type="button" data-filter="Scalable AI over Wireless Networks">Scalable AI over Wireless Networks</button>
+          <button type="button" data-filter="Multimodal Foundation Models">Multimodal Foundation Models</button>
+          <button type="button" data-filter="Applied AI">Applied AI</button>
         </div>
-      {{ end }}
-
-      {{ if $papers }}
-        {{ $categories := slice "ML over IoT Networks" "Multimodal Foundation Models" "AI Infrastructure" "Applied AI" }}
-        <div class="mt-14">
-          <h3 class="text-2xl font-semibold text-neutral-900 dark:text-white text-center mb-6">
-            List of Publications
-          </h3>
-
-          <div class="space-y-8">
-            {{ range $category := $categories }}
-              {{ $categoryPapers := where $papers "category" $category }}
-              {{ if $categoryPapers }}
-                <section>
-                  <h4 class="text-xl font-semibold text-neutral-900 dark:text-white mb-4">
-                    {{ $category }}
-                  </h4>
-                  <div class="space-y-3">
-                    {{ range $categoryPapers }}
-                      <div class="rounded-lg border border-neutral-200 dark:border-neutral-800 p-4 hover:shadow-sm transition-shadow">
-                        <div class="flex flex-col gap-2">
-                          {{ if .url }}
-                            <a href="{{ .url }}" target="_blank" class="text-primary hover:underline font-medium">
-                              {{ with .number }}[{{ . }}] {{ end }}{{ .title }}
-                            </a>
-                          {{ else }}
-                            <span class="font-medium text-neutral-900 dark:text-white">
-                              {{ with .number }}[{{ . }}] {{ end }}{{ .title }}
-                            </span>
-                          {{ end }}
-                          {{ with .summary }}
-                            <p class="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                              {{ . }}
-                            </p>
-                          {{ end }}
-                          {{ with .authors }}
-                            <div class="text-xs text-neutral-600 dark:text-neutral-400">
-                              {{ . }}
-                            </div>
-                          {{ end }}
-                          {{ with .publication_details }}
-                            <div class="text-xs text-neutral-600 dark:text-neutral-400">
-                              {{ . }}
-                            </div>
-                          {{ end }}
-                        </div>
-                      </div>
-                    {{ end }}
-                  </div>
-                </section>
+        {{ $published := slice }}
+        {{ $other := slice }}
+        {{ range $papers }}
+          {{ if eq .status "manuscript" }}{{ $other = $other | append . }}{{ else }}{{ $published = $published | append . }}{{ end }}
+        {{ end }}
+        {{ if $published }}
+          <h3 class="publication-list__group-title">Published Papers &amp; Preprints</h3>
+          <div class="publication-list__rows">
+            {{ range $published }}
+              {{ $categories := delimit .categories "|" }}
+              {{ $primaryCategory := index .categories 0 }}
+              {{ $figure := index $categoryImages $primaryCategory }}
+              {{ if .figure_extension }}
+                {{ $figure = resources.Get (printf "media/publication-%s.%s" (lower .number) .figure_extension) }}
               {{ end }}
+              <article class="compact-publication" data-category="{{ $primaryCategory }}" data-categories="{{ $categories }}">
+                <div class="compact-publication__figure">
+                  <img src="{{ $figure.RelPermalink }}" width="260" height="170" alt="{{ .figure_alt | default "" }}" loading="lazy">
+                  {{ with .figure_credit }}<p class="publication-figure__credit">{{ . }}</p>{{ end }}
+                </div>
+                <div class="compact-publication__details">
+                  {{ if .url }}<h4><span class="compact-publication__number">[{{ .number }}]</span> <a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></h4>{{ else }}<h4><span class="compact-publication__number">[{{ .number }}]</span> {{ .title }}</h4>{{ end }}
+                  {{ with .summary }}<p class="compact-publication__summary">{{ . }}</p>{{ end }}
+                  {{ with .authors }}<p class="compact-publication__authors">{{ replaceRE "S\\. Mohammad Sheikholeslami" "<strong>S. Mohammad Sheikholeslami</strong>" . | safeHTML }}</p>{{ end }}
+                  <p class="compact-publication__venue">{{ .publication_details }}</p>
+                  {{ with .tags }}
+                    <div class="compact-publication__classification">
+                      <ul class="publication-topic-tags" aria-label="Publication topics">
+                        {{ range . }}<li>{{ . }}</li>{{ end }}
+                      </ul>
+                    </div>
+                  {{ end }}
+                </div>
+              </article>
             {{ end }}
           </div>
-        </div>
-      {{ end }}
-
-    {{ else }}
-      <p class="text-center text-gray-500">Author not found.</p>
+        {{ end }}
+        {{ if $other }}
+          <h3 class="publication-list__group-title">Manuscripts in Preparation or Under Review</h3>
+          <div class="publication-list__rows">
+            {{ range $other }}
+              {{ $categories := delimit .categories "|" }}
+              {{ $primaryCategory := index .categories 0 }}
+              {{ $figure := index $categoryImages $primaryCategory }}
+              {{ if .figure_extension }}
+                {{ $figure = resources.Get (printf "media/publication-%s.%s" (lower .number) .figure_extension) }}
+              {{ end }}
+              <article class="compact-publication" data-category="{{ $primaryCategory }}" data-categories="{{ $categories }}">
+                <div class="compact-publication__figure">
+                  <img src="{{ $figure.RelPermalink }}" width="260" height="170" alt="{{ .figure_alt | default "" }}" loading="lazy">
+                  {{ with .figure_credit }}<p class="publication-figure__credit">{{ . }}</p>{{ end }}
+                </div>
+                <div class="compact-publication__details">
+                  <h4><span class="compact-publication__number">[{{ .number }}]</span> {{ .title }}</h4>
+                  {{ with .summary }}<p class="compact-publication__summary">{{ . }}</p>{{ end }}
+                  {{ with .authors }}<p class="compact-publication__authors">{{ replaceRE "S\\. Mohammad Sheikholeslami" "<strong>S. Mohammad Sheikholeslami</strong>" . | safeHTML }}</p>{{ end }}
+                  <p class="compact-publication__venue">{{ .publication_details }}</p>
+                  {{ with .tags }}
+                    <div class="compact-publication__classification">
+                      <ul class="publication-topic-tags" aria-label="Publication topics">
+                        {{ range . }}<li>{{ . }}</li>{{ end }}
+                      </ul>
+                    </div>
+                  {{ end }}
+                </div>
+              </article>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
     {{ end }}
   </div>
 </section>
+
+<script>
+  (() => {
+    const button = document.querySelector(".publication-list-toggle__button");
+    const list = document.getElementById("complete-publication-list");
+    if (button && list) {
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!open));
+        list.hidden = open;
+        button.firstChild.textContent = open ? "View all publications " : "Hide publications ";
+      });
+    }
+    document.querySelectorAll(".publication-filters button").forEach((filter) => {
+      filter.addEventListener("click", () => {
+        document.querySelectorAll(".publication-filters button").forEach((item) => item.classList.remove("is-active"));
+        filter.classList.add("is-active");
+        const value = filter.dataset.filter;
+        document.querySelectorAll(".compact-publication").forEach((publication) => {
+          const categories = publication.dataset.categories || "";
+          publication.hidden = value !== "all" && !categories.split("|").includes(value);
+        });
+      });
+    });
+  })();
+</script>

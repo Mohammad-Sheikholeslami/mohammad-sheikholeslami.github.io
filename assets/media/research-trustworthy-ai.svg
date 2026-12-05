@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1830"/><stop offset="1" stop-color="#102c4c"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#67e8f9" stop-opacity=".28"/><stop offset="1" stop-color="#67e8f9" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="180" cy="210" r="150" fill="url(#glow)"/>
+  <g fill="none" stroke="#4aa6d8" stroke-width="2" opacity=".78">
+    <path d="M56 276C132 236 158 162 228 134S380 116 454 68"/>
+    <path d="M74 112C150 142 216 204 294 198S430 142 534 176"/>
+    <path d="M120 322C184 280 220 252 286 258S416 318 514 276"/>
+  </g>
+  <g fill="#0b1830" stroke="#67d8f7" stroke-width="2">
+    <circle cx="228" cy="134" r="12"/><circle cx="294" cy="198" r="12"/><circle cx="454" cy="68" r="10"/>
+    <circle cx="534" cy="176" r="12"/><circle cx="286" cy="258" r="11"/><circle cx="514" cy="276" r="10"/>
+  </g>
+  <g transform="translate(278 122)">
+    <path d="M82 0a82 82 0 0 1 82 82v44H0V82A82 82 0 0 1 82 0Z" fill="#dbeafe" opacity=".1"/>
+    <circle cx="82" cy="82" r="58" fill="#0d3154" stroke="#7dd3fc" stroke-width="3"/>
+    <circle cx="82" cy="82" r="31" fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="8 7"/>
+    <path d="M82 25v114M25 82h114" stroke="#7dd3fc" stroke-width="2" opacity=".55"/>
+  </g>
+  <g fill="#67e8f9">
+    <circle cx="98" cy="220" r="4"/><circle cx="118" cy="208" r="3"/><circle cx="560" cy="116" r="3"/>
+  </g>
+</svg>
