@@ -37,7 +37,10 @@ outputs:
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos
-  quality: 80
+  jpeg:
+    quality: 80
+  webp:
+    quality: 80
   anchor: smart
 timeout: 600000
 taxonomies:
@@ -46,6 +49,10 @@ markup:
   _merge: deep
   highlight:
     lineNos: false
+  goldmark:
+    renderHooks:
+      link:
+        useEmbedded: fallback
 security:
   _merge: deep
 sitemap:
